@@ -1,0 +1,186 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\HP\\Documents\\Projects\\Invio\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{94A6C345-A465-4AA0-9C68-E13ADECFEC56}|Invio.csproj|c:\\users\\hp\\documents\\projects\\invio\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{94A6C345-A465-4AA0-9C68-E13ADECFEC56}|Invio.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{94A6C345-A465-4AA0-9C68-E13ADECFEC56}|Invio.csproj|c:\\users\\hp\\documents\\projects\\invio\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{94A6C345-A465-4AA0-9C68-E13ADECFEC56}|Invio.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{94A6C345-A465-4AA0-9C68-E13ADECFEC56}|Invio.csproj|c:\\users\\hp\\documents\\projects\\invio\\services\\sessionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{94A6C345-A465-4AA0-9C68-E13ADECFEC56}|Invio.csproj|solutionrelative:services\\sessionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{94A6C345-A465-4AA0-9C68-E13ADECFEC56}|Invio.csproj|c:\\users\\hp\\documents\\projects\\invio\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{94A6C345-A465-4AA0-9C68-E13ADECFEC56}|Invio.csproj|solutionrelative:controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{94A6C345-A465-4AA0-9C68-E13ADECFEC56}|Invio.csproj|c:\\users\\hp\\documents\\projects\\invio\\controllers\\permissioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{94A6C345-A465-4AA0-9C68-E13ADECFEC56}|Invio.csproj|solutionrelative:controllers\\permissioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{94A6C345-A465-4AA0-9C68-E13ADECFEC56}|Invio.csproj|c:\\users\\hp\\documents\\projects\\invio\\middlewares\\sessionmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{94A6C345-A465-4AA0-9C68-E13ADECFEC56}|Invio.csproj|solutionrelative:middlewares\\sessionmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{94A6C345-A465-4AA0-9C68-E13ADECFEC56}|Invio.csproj|c:\\users\\hp\\documents\\projects\\invio\\invio.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{94A6C345-A465-4AA0-9C68-E13ADECFEC56}|Invio.csproj|solutionrelative:invio.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{94A6C345-A465-4AA0-9C68-E13ADECFEC56}|Invio.csproj|c:\\users\\hp\\documents\\projects\\invio\\extensions\\permissionextension.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{94A6C345-A465-4AA0-9C68-E13ADECFEC56}|Invio.csproj|solutionrelative:extensions\\permissionextension.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{94A6C345-A465-4AA0-9C68-E13ADECFEC56}|Invio.csproj|c:\\users\\hp\\documents\\projects\\invio\\models\\authmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{94A6C345-A465-4AA0-9C68-E13ADECFEC56}|Invio.csproj|solutionrelative:models\\authmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 9,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "PermissionController.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\Invio\\Controllers\\PermissionController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PermissionController.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\Invio\\Controllers\\PermissionController.cs",
+              "RelativeToolTip": "Controllers\\PermissionController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T11:02:48.758Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\Invio\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\Invio\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAAACsAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T10:58:32.801Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\Invio\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\Invio\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T10:56:47.724Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "PermissionExtension.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\Invio\\Extensions\\PermissionExtension.cs",
+              "RelativeDocumentMoniker": "Extensions\\PermissionExtension.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\Invio\\Extensions\\PermissionExtension.cs",
+              "RelativeToolTip": "Extensions\\PermissionExtension.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T10:53:50.516Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SessionMiddleware.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\Invio\\Middlewares\\SessionMiddleware.cs",
+              "RelativeDocumentMoniker": "Middlewares\\SessionMiddleware.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\Invio\\Middlewares\\SessionMiddleware.cs",
+              "RelativeToolTip": "Middlewares\\SessionMiddleware.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T10:51:24.196Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SessionService.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\Invio\\Services\\SessionService.cs",
+              "RelativeDocumentMoniker": "Services\\SessionService.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\Invio\\Services\\SessionService.cs",
+              "RelativeToolTip": "Services\\SessionService.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAlwB0AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T10:45:15.058Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Invio",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\Invio\\Invio.csproj",
+              "RelativeDocumentMoniker": "Invio.csproj",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\Invio\\Invio.csproj",
+              "RelativeToolTip": "Invio.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-13T10:44:36.038Z",
+              "EditorCaption": "",
+              "OwnerCaption": "Invio"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AuthModels.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\Invio\\Models\\AuthModels.cs",
+              "RelativeDocumentMoniker": "Models\\AuthModels.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\Invio\\Models\\AuthModels.cs",
+              "RelativeToolTip": "Models\\AuthModels.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T10:43:47.643Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\Invio\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\Invio\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAABlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-13T10:42:05.581Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

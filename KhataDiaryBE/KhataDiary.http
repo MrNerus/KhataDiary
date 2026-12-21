@@ -1,0 +1,6 @@
+@KhataDiary_HostAddress = http://localhost:5062
+
+GET {{KhataDiary_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
