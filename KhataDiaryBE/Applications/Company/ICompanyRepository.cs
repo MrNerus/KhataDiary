@@ -1,11 +1,12 @@
-﻿using KhataDiary.Domains.Entities;
+﻿using KhataDiary.Domains.Dtos;
+using KhataDiary.Domains.Entities;
 
 namespace KhataDiary.Applications.Company
 {
     public interface ICompanyRepository
     {
-        Task<CompanySetting?> GetSettingByCompanyIdAsync(
-            string companyId,
+        Task<CompanySetting?> GetSettingByCompanyCodeAsync(
+            string companyCode,
             CancellationToken ct = default);
 
         Task UpdateSettingAsync(
@@ -19,12 +20,39 @@ namespace KhataDiary.Applications.Company
         Task<List<Domains.Entities.Company>> GetAllAsync(
             CancellationToken ct = default);
 
-        Task<Domains.Entities.Company?> GetByIdAsync(
-            string id,
+        Task<Domains.Entities.Company?> GetByCompanyCodeAsync(
+            string companyCode,
+            CancellationToken ct = default);
+
+        Task<Domains.Entities.Company?> GetByCompanyIdAsync(
+            string companyId,
             CancellationToken ct = default);
 
         Task UpdateAsync(
             Domains.Entities.Company company,
             CancellationToken ct = default);
+
+        Task<List<Domains.Entities.FiscalYear>> GetFiscalYearsByCompanyCodeAsync(
+            string companyCode,
+            CancellationToken ct = default);
+
+        Task<Domains.Entities.FiscalYear?> GetFiscalYearByCompanyCodeAndYearCodeAsync(
+            string companyCode,
+            string yearCode,
+            CancellationToken ct = default);
+
+        Task<Domains.Entities.FiscalYear?> GetFiscalYearByIdAsync(
+            string id,
+            CancellationToken ct = default);
+
+        Task CreateFiscalYearAsync(
+            Domains.Entities.FiscalYear fiscalYear, 
+            CancellationToken ct = default
+        );
+
+        Task UpdateFiscalYearAsync(
+            Domains.Entities.FiscalYear fiscalYear, 
+            CancellationToken ct = default
+        );
     }
 }

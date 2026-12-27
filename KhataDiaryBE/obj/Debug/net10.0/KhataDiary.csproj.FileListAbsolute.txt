@@ -87,3 +87,4 @@ C:\Users\HP\Documents\Projects\KhataDiary\KhataDiaryBE\obj\Debug\net10.0\refint\
 C:\Users\HP\Documents\Projects\KhataDiary\KhataDiaryBE\obj\Debug\net10.0\KhataDiary.pdb
 C:\Users\HP\Documents\Projects\KhataDiary\KhataDiaryBE\obj\Debug\net10.0\KhataDiary.genruntimeconfig.cache
 C:\Users\HP\Documents\Projects\KhataDiary\KhataDiaryBE\obj\Debug\net10.0\ref\KhataDiary.dll
+C:\Users\HP\Documents\Projects\KhataDiary\KhataDiaryBE\obj\Debug\net10.0\KhataDiary.sourcelink.json

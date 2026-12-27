@@ -12,3 +12,16 @@ json = """
   "password": "Admin1@_@"
 }
 """
+post_response = """
+if ($.response.code === 200) {
+  const cookieName = "KhataDiary_session";
+  const cookies = $.response.cookies;
+  const sessionCookie = cookies.find((cookie) => cookie.name === cookieName);
+
+  if (sessionCookie) {
+    pm.collectionVariables.set(cookieName, sessionCookie.value);
+  } else {
+    console.error("Session cookie not found in response.");
+  }
+}
+"""

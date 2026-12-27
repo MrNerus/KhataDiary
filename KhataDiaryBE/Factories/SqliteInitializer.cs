@@ -106,7 +106,7 @@ public sealed class SqliteInitializer
             await conn.ExecuteAsync(new CommandDefinition(
                 """
                 INSERT OR IGNORE INTO roles
-                    (name, description, is_system)
+                    (name, description, company_id, is_system)
                 VALUES
                     (@Name, @Description, 1);
                 """,
@@ -220,16 +220,36 @@ public sealed class SqliteInitializer
     }
 
     private const string SchemaSql = """
-                
         -- =====================================
-        -- 1. USERS
+        -- 1. COMPANY
         -- =====================================
+        CREATE TABLE IF NOT EXISTS companies (
+            id TEXT PRIMARY KEY,
+            company_code TEXT NOT NULL UNIQUE,
 
+            name TEXT NOT NULL,
+            legal_name TEXT,
+            address TEXT,
+            phone TEXT,
+            email TEXT,
+            registration_type TEXT NOT NULL,
+            pan_number TEXT,
+
+            is_active INTEGER NOT NULL DEFAULT 1,
+
+            created_at TEXT NOT NULL,
+            updated_at TEXT
+        );
+
+        -- =====================================
+        -- 2. USERS
+        -- =====================================
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
 
             username TEXT NOT NULL,
             email TEXT,
+            company_id TEXT NOT NULL,
 
             password_hash TEXT NOT NULL,
 
@@ -243,30 +263,31 @@ public sealed class SqliteInitializer
 
             created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
             updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
             deleted_at TEXT NULL,
 
+            FOREIGN KEY (company_id) REFERENCES companies(id),
             CHECK (deleted_at IS NULL OR is_active = 0)
         );
 
-        CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username_active
-        ON users(username)
+        -- Same username allowed in different companies; unique among ACTIVE users in the same company
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_users_company_username_active
+        ON users(company_id, username)
         WHERE is_active = 1;
 
-        CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email_active
-        ON users(email)
+        -- Same email allowed in different companies; unique among ACTIVE users in the same company
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_users_company_email_active
+        ON users(company_id, email)
         WHERE is_active = 1 AND email IS NOT NULL;
 
-
         -- =====================================
-        -- 2. ROLES
+        -- 3. ROLES
         -- =====================================
-
         CREATE TABLE IF NOT EXISTS roles (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
 
             name TEXT NOT NULL,
             description TEXT,
+            company_id TEXT NOT NULL,
 
             is_system INTEGER NOT NULL DEFAULT 0
                 CHECK (is_system IN (0, 1)),
@@ -276,19 +297,19 @@ public sealed class SqliteInitializer
 
             created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
             updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
             deleted_at TEXT NULL,
 
+            FOREIGN KEY (company_id) REFERENCES companies(id),
             CHECK (deleted_at IS NULL OR is_active = 0)
         );
 
-        CREATE UNIQUE INDEX IF NOT EXISTS idx_roles_name_active
-        ON roles(name)
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_roles_company_name_active
+        ON roles(company_id, name)
         WHERE is_active = 1;
 
 
         -- =====================================
-        -- 3. PERMISSIONS
+        -- 4. PERMISSIONS
         -- =====================================
 
         CREATE TABLE IF NOT EXISTS permissions (
@@ -315,7 +336,7 @@ public sealed class SqliteInitializer
 
 
         -- =====================================
-        -- 4. USER ROLES
+        -- 5. USER ROLES
         -- =====================================
 
         CREATE TABLE IF NOT EXISTS user_roles (
@@ -335,7 +356,7 @@ public sealed class SqliteInitializer
 
 
         -- =====================================
-        -- 5. ROLE PERMISSIONS
+        -- 6. ROLE PERMISSIONS
         -- =====================================
 
         CREATE TABLE IF NOT EXISTS role_permissions (
@@ -353,7 +374,7 @@ public sealed class SqliteInitializer
 
 
         -- =====================================
-        -- 6. USER SESSIONS
+        -- 7. USER SESSIONS
         -- =====================================
 
         CREATE TABLE IF NOT EXISTS user_sessions (
@@ -378,29 +399,9 @@ public sealed class SqliteInitializer
         CREATE INDEX IF NOT EXISTS idx_user_sessions_expiry
         ON user_sessions(expires_at);
 
-        
-        -- =====================================
-        -- 6. COMPANY
-        -- =====================================
-
-        CREATE TABLE IF NOT EXISTS companies (
-            id TEXT PRIMARY KEY,
-
-            name TEXT NOT NULL,
-            legal_name TEXT,
-            address TEXT,
-            phone TEXT,
-            email TEXT,
-            pan_number TEXT,
-
-            is_active INTEGER NOT NULL DEFAULT 1,
-
-            created_at TEXT NOT NULL,
-            updated_at TEXT
-        );
 
         -- =====================================
-        -- 6. COMPANY SETTINGS
+        -- 8. COMPANY SETTINGS
         -- =====================================
 
         CREATE TABLE company_settings (
@@ -410,7 +411,6 @@ public sealed class SqliteInitializer
             account_code_mode TEXT NOT NULL DEFAULT 'Auto',
 
             currency_code TEXT NOT NULL DEFAULT 'NPR',
-            fiscal_year_start_month INTEGER NOT NULL DEFAULT 4,
 
             created_at TEXT NOT NULL,
             updated_at TEXT,
@@ -420,7 +420,7 @@ public sealed class SqliteInitializer
         );
 
         -- =====================================
-        -- 6. NUMBER SEQUENCES
+        -- 9. NUMBER SEQUENCES
         -- =====================================
 
         CREATE TABLE number_sequences (
@@ -442,6 +442,26 @@ public sealed class SqliteInitializer
             FOREIGN KEY (company_id)
                 REFERENCES companies(id)
         );
+
+        -- =====================================
+        -- 10. FISCAL YEARS
+        -- =====================================
+
+        CREATE TABLE fiscal_years (
+            id TEXT PRIMARY KEY,
+            company_id TEXT NOT NULL,
+            year_code TEXT NOT NULL,
+            start_date_index INTEGER NOT NULL DEFAULT 0, -- In Nepali Calendar
+            end_date_index INTEGER NOT NULL DEFAULT 0, -- In Nepali Calendar
+            is_closed INTEGER NOT NULL DEFAULT 0,
+            is_current INTEGER NOT NULL DEFAULT 0,
+            created_at TEXT NOT NULL,
+            updated_at TEXT,
+
+            FOREIGN KEY (company_id)
+                REFERENCES companies(id)
+        );
+
         
         """;
 }

@@ -21,8 +21,8 @@ public sealed class CompanyController(ICompanyService service) : ControllerBase
             var result = await _service.CreateAsync(dto, ct);
 
             return CreatedAtAction(
-                nameof(GetById),
-                new { id = result.Id },
+                nameof(GetByCompanyCode),
+                new { companyCode = result.CompanyCode },
                 result);
         }
         catch (ArgumentException ex)
@@ -39,14 +39,14 @@ public sealed class CompanyController(ICompanyService service) : ControllerBase
         return Ok(result);
     }
 
-    [HttpGet("{id}")]
-    public async Task<IActionResult> GetById(
-        string id,
+    [HttpGet("{companyCode}")]
+    public async Task<IActionResult> GetByCompanyCode(
+        string companyCode,
         CancellationToken ct)
     {
         try
         {
-            var result = await _service.GetByIdAsync(id, ct);
+            var result = await _service.GetByCompanyCodeAsync(companyCode, ct);
             return Ok(result);
         }
         catch (KeyNotFoundException ex)
@@ -55,15 +55,15 @@ public sealed class CompanyController(ICompanyService service) : ControllerBase
         }
     }
 
-    [HttpPut("{id}")]
+    [HttpPut("{companyId}")]
     public async Task<IActionResult> Update(
-        string id,
+        string companyId,
         [FromBody] UpdateCompanyDto dto,
         CancellationToken ct)
     {
         try
         {
-            var result = await _service.UpdateAsync(id, dto, ct);
+            var result = await _service.UpdateAsync(companyId, dto, ct);
             return Ok(result);
         }
         catch (KeyNotFoundException ex)
@@ -76,14 +76,14 @@ public sealed class CompanyController(ICompanyService service) : ControllerBase
         }
     }
 
-    [HttpGet("{companyId}/settings")]
+    [HttpGet("{companyCode}/settings")]
     public async Task<IActionResult> Get(
-        string companyId,
+        string companyCode,
         CancellationToken ct)
     {
         try
         {
-            var result = await _service.GetSettingByCompanyIdAsync(companyId, ct);
+            var result = await _service.GetSettingByCompanyCodeAsync(companyCode, ct);
             return Ok(result);
         }
         catch (KeyNotFoundException ex)
@@ -92,16 +92,16 @@ public sealed class CompanyController(ICompanyService service) : ControllerBase
         }
     }
 
-    [HttpPut("{companyId}/settings")]
+    [HttpPut("{companyCode}/settings")]
     public async Task<IActionResult> Update(
-        string companyId,
+        string companyCode,
         [FromBody] UpdateCompanySettingDto dto,
         CancellationToken ct)
     {
         try
         {
             var result = await _service.UpdateSettingAsync(
-                companyId, dto, ct);
+                companyCode, dto, ct);
 
             return Ok(result);
         }
@@ -112,6 +112,62 @@ public sealed class CompanyController(ICompanyService service) : ControllerBase
         catch (ArgumentException ex)
         {
             return BadRequest(new { message = ex.Message });
+        }
+    }
+
+    [HttpGet("{companyCode}/fiscalYears")]
+    public async Task<IActionResult> GetFiscalYearsByCompanyCode(string companyCode, CancellationToken ct)
+    {
+        try
+        {
+            var result = await _service.GetFiscalYearsByCompanyCodeAsync(companyCode, ct);
+            return Ok(result);
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
+    }
+
+    [HttpGet("{companyCode}/fiscalYears/{yearCode}")]
+    public async Task<IActionResult> GetFiscalYearByCompanyCodeAndYearCode(string companyCode, string yearCode, CancellationToken ct)
+    {
+        try
+        {
+            var result = await _service.GetFiscalYearByCompanyCodeAndYearCodeAsync(companyCode, yearCode, ct);
+            return Ok(result);
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
+    }
+
+    [HttpPost("{companyCode}/fiscalYears")]
+    public async Task<IActionResult> CreateFiscalYear(string companyCode, [FromBody] CreateFiscalYearDto dto, CancellationToken ct)
+    {
+        try
+        {
+            var result = await _service.CreateFiscalYearAsync(companyCode, dto, ct);
+            return Ok(result);
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
+    }
+
+    [HttpPut("{companyCode}/fiscalYears/{id}")]
+    public async Task<IActionResult> UpdateFiscalYear(string companyCode, string yearId, [FromBody] UpdateFiscalYearDto dto, CancellationToken ct)
+    {
+        try
+        {
+            var result = await _service.UpdateFiscalYearAsync(companyCode, yearId, dto, ct);
+            return Ok(result);
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
         }
     }
 }

@@ -3,16 +3,6 @@
 
 "$schema" = "https://testfully.io/schemas/request.json"
 name = "Get All Companies"
-seq = 1797786757034000
+seq = 1797786757033500
 method = "get"
 url = "{{be_url}}/api/company"
-json = """
-{
-  "name": "ABC Traders",
-  "legalName": "ABC Traders Pvt. Ltd.",
-  "address": "Kathmandu, Nepal",
-  "phone": "9800000000",
-  "email": "info@abctraders.com",
-  "panNumber": "123456789"
-}
-"""

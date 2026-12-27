@@ -268,11 +268,11 @@
               "string"
             ]
           },
+          "registrationType": {
+            "type": "string"
+          },
           "panNumber": {
-            "type": [
-              "null",
-              "string"
-            ]
+            "type": "string"
           }
         }
       },
@@ -322,10 +322,10 @@
             ]
           },
           "panNumber": {
-            "type": [
-              "null",
-              "string"
-            ]
+            "type": "string"
+          },
+          "registrationType": {
+            "type": "string"
           },
           "isActive": {
             "type": "boolean"

@@ -4,7 +4,19 @@
 "$schema" = "https://testfully.io/schemas/folder.json"
 name = "KhataDiary"
 seq = 4000
+pre_request = """
+const cookieName = "KhataDiary_session";
+
+const cookieValue = pm.collectionVariables.get(cookieName);
+
+if (cookieValue) {
+  pm.request.headers.upsert({
+    key: "Cookie",
+    value: `${cookieName}=${cookieValue}`,
+  });
+}
+"""
 
 [variables]
 be_url = "http://localhost:5062"
-session_cookie = "LsL9AK_psbMxWMc6QQ1VEz29oP6reocOt81ZqMtiS6k"
+KhataDiary_session = "UC8Be6Ubnep-ddNkhw9FtVYB3lkReAqLoeeas4nkd54"

@@ -2,10 +2,10 @@
 # More info: https://docs.testfully.io
 
 "$schema" = "https://testfully.io/schemas/request.json"
-name = "Create Company Duplicated"
+name = "Update Company"
 seq = 1797786757034000
-method = "get"
-url = "{{be_url}}/api/company/16492f5f-a4ef-42e7-a04f-a0f095329716"
+method = "put"
+url = "{{be_url}}/api/company/eb585a5b-09f5-4640-b3b4-62c775cb6252"
 json = """
 {
   "name": "ABC Traders",
@@ -13,6 +13,7 @@ json = """
   "address": "Kathmandu, Nepal",
   "phone": "9800000000",
   "email": "info@abctraders.com",
-  "panNumber": "123456789"
+  "panNumber": "123456789",
+  "registrationType": "VAT"
 }
 """

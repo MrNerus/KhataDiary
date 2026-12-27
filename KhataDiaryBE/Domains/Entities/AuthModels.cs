@@ -6,6 +6,8 @@ public sealed class User
 
     public string Username { get; set; } = "";
     public string? Email { get; set; }
+    public string CompanyId { get; set; } = "";
+    public string CompanyCode { get; set; } = "";
 
     public string PasswordHash { get; set; } = "";
 
@@ -25,6 +27,8 @@ public sealed class Role
 
     public string Name { get; set; } = "";
     public string? Description { get; set; }
+    public string CompanyId { get; set; } = "";
+    public string CompanyCode { get; set; } = "";
 
     public bool IsSystem { get; set; }
     public bool IsActive { get; set; }
