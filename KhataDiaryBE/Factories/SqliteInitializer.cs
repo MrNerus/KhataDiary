@@ -1,6 +1,5 @@
-﻿
+
 using Dapper;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.Data.Sqlite;
 
 namespace KhataDiary.Factories;
@@ -8,14 +7,11 @@ namespace KhataDiary.Factories;
 public sealed class SqliteInitializer
 {
     private readonly string _cs;
-    private readonly IConfiguration _config;
 
     public SqliteInitializer(
         IConfiguration config,
         IWebHostEnvironment env)
     {
-        _config = config;
-
         var dbPath = Path.Combine(
             env.ContentRootPath,
             "Data",
@@ -80,7 +76,7 @@ public sealed class SqliteInitializer
 
             
             // =====================================
-            // 3. INITIAL PERMISSION
+            // 3. MASTER PERMISSIONS
             // =====================================
 
             await conn.ExecuteAsync(new CommandDefinition(
@@ -99,112 +95,6 @@ public sealed class SqliteInitializer
                 tx,
                 cancellationToken: ct));
 
-            // =====================================
-            // 4. INITIAL ADMIN ROLE
-            // =====================================
-
-            await conn.ExecuteAsync(new CommandDefinition(
-                """
-                INSERT OR IGNORE INTO roles
-                    (name, description, company_id, is_system)
-                VALUES
-                    (@Name, @Description, 1);
-                """,
-                new
-                {
-                    Name = "Administrator",
-                    Description = "System administrator role."
-                },
-                tx,
-                cancellationToken: ct));
-
-            // =====================================
-            // 5. INITIAL ADMIN ACCOUNT
-            // =====================================
-
-            var adminExists = await conn.ExecuteScalarAsync<bool>(
-                new CommandDefinition(
-                    """
-                    SELECT EXISTS(
-                        SELECT 1
-                        FROM users
-                        WHERE username = 'admin'
-                    );
-                    """,
-                    transaction: tx,
-                    cancellationToken: ct));
-
-            if (!adminExists)
-            {
-                var password = "Admin1@_@";
-
-                if (string.IsNullOrWhiteSpace(password))
-                {
-                    throw new InvalidOperationException(
-                        "BootstrapAdmin:Password must be configured " +
-                        "when the initial admin account does not exist.");
-                }
-
-                // Use ASP.NET Core's password hashing.
-                var hasher = new PasswordHasher<object>();
-                var hash = hasher.HashPassword(new object(), password);
-
-                await conn.ExecuteAsync(new CommandDefinition(
-                    """
-                    INSERT OR IGNORE INTO users
-                    (
-                        username,
-                        password_hash,
-                        is_active,
-                        must_change_password
-                    )
-                    VALUES
-                    (
-                        'admin',
-                        @PasswordHash,
-                        1,
-                        1
-                    );
-                    """,
-                    new { PasswordHash = hash },
-                    tx,
-                    cancellationToken: ct));
-            }
-
-            // =====================================
-            // 6. ASSIGN ADMIN ROLE
-            // =====================================
-
-            await conn.ExecuteAsync(new CommandDefinition(
-                """
-                INSERT OR IGNORE INTO user_roles
-                    (user_id, role_id)
-                SELECT u.id, r.id
-                FROM users u
-                CROSS JOIN roles r
-                WHERE u.username = 'admin'
-                  AND r.name = 'Administrator';
-                """,
-                transaction: tx,
-                cancellationToken: ct));
-
-            // =====================================
-            // 7. GRANT ADMIN PERMISSION
-            // =====================================
-
-            await conn.ExecuteAsync(new CommandDefinition(
-                """
-                INSERT OR IGNORE INTO role_permissions
-                    (role_id, permission_id)
-                SELECT r.id, p.id
-                FROM roles r
-                CROSS JOIN permissions p
-                WHERE r.name = 'Administrator'
-                  AND p.code = 'permission_management';
-                """,
-                transaction: tx,
-                cancellationToken: ct));
-
             tx.Commit();
         }
         catch
@@ -212,11 +102,6 @@ public sealed class SqliteInitializer
             tx.Rollback();
             throw;
         }
-    }
-
-    private sealed class ColumnInfo
-    {
-        public string Name { get; set; } = "";
     }
 
     private const string SchemaSql = """
@@ -404,7 +289,7 @@ public sealed class SqliteInitializer
         -- 8. COMPANY SETTINGS
         -- =====================================
 
-        CREATE TABLE company_settings (
+        CREATE TABLE IF NOT EXISTS company_settings (
             id TEXT PRIMARY KEY,
             company_id TEXT NOT NULL UNIQUE,
 
@@ -423,7 +308,7 @@ public sealed class SqliteInitializer
         -- 9. NUMBER SEQUENCES
         -- =====================================
 
-        CREATE TABLE number_sequences (
+        CREATE TABLE IF NOT EXISTS number_sequences (
             id TEXT PRIMARY KEY,
 
             company_id TEXT NOT NULL,
@@ -447,7 +332,7 @@ public sealed class SqliteInitializer
         -- 10. FISCAL YEARS
         -- =====================================
 
-        CREATE TABLE fiscal_years (
+        CREATE TABLE IF NOT EXISTS fiscal_years (
             id TEXT PRIMARY KEY,
             company_id TEXT NOT NULL,
             year_code TEXT NOT NULL,
@@ -462,6 +347,80 @@ public sealed class SqliteInitializer
                 REFERENCES companies(id)
         );
 
-        
+        -- =====================================
+        -- 11. CHART OF ACCOUNTS
+        -- =====================================
+
+        CREATE TABLE IF NOT EXISTS chart_of_accounts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            company_id TEXT NOT NULL,
+
+            name TEXT NOT NULL,
+            code TEXT NULL,
+
+            level_type TEXT NOT NULL
+                CHECK (level_type IN ('AccountHead', 'SubHeading', 'AccountType', 'Group', 'Ledger')),
+
+            description TEXT NULL,
+
+            is_active INTEGER NOT NULL DEFAULT 1
+                CHECK (is_active IN (0, 1)),
+
+            is_system INTEGER NOT NULL DEFAULT 0
+                CHECK (is_system IN (0, 1)),
+
+            default_opening_on TEXT NULL
+                CHECK (
+                    (level_type = 'Ledger' AND default_opening_on IN ('Debit', 'Credit'))
+                    OR (level_type <> 'Ledger' AND default_opening_on IS NULL)
+                ),
+
+            parent_id INTEGER NULL,
+
+            path_by_id TEXT NOT NULL DEFAULT '',
+            path_by_name TEXT NOT NULL DEFAULT '',
+
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            deleted_at TEXT NULL,
+
+            FOREIGN KEY (company_id) REFERENCES companies(id),
+            FOREIGN KEY (parent_id) REFERENCES chart_of_accounts(id),
+            CHECK (
+                (level_type = 'AccountHead' AND parent_id IS NULL)
+                OR (level_type <> 'AccountHead' AND parent_id IS NOT NULL)
+            ),
+            CHECK (deleted_at IS NULL OR is_active = 0)
+        );
+
+        -- Unique account name per company and level type among active records
+        -- (allows structural node and ledger to share a name, e.g. AccountType 'Purchase' and Ledger 'Purchase')
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_chart_of_accounts_company_name_active
+        ON chart_of_accounts(company_id, level_type, name COLLATE NOCASE)
+        WHERE is_active = 1;
+
+        -- Unique non-null account code per company among active records
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_chart_of_accounts_company_code_active
+        ON chart_of_accounts(company_id, code COLLATE NOCASE)
+        WHERE is_active = 1 AND code IS NOT NULL;
+
+        -- Required lookup and hierarchy indexes
+        CREATE INDEX IF NOT EXISTS idx_chart_of_accounts_name
+        ON chart_of_accounts(company_id, name);
+
+        CREATE INDEX IF NOT EXISTS idx_chart_of_accounts_code
+        ON chart_of_accounts(company_id, code);
+
+        CREATE INDEX IF NOT EXISTS idx_chart_of_accounts_level_type
+        ON chart_of_accounts(company_id, level_type);
+
+        CREATE INDEX IF NOT EXISTS idx_chart_of_accounts_path_by_id
+        ON chart_of_accounts(company_id, path_by_id);
+
+        CREATE INDEX IF NOT EXISTS idx_chart_of_accounts_path_by_name
+        ON chart_of_accounts(company_id, path_by_name);
+
+        CREATE INDEX IF NOT EXISTS idx_chart_of_accounts_parent_id
+        ON chart_of_accounts(company_id, parent_id);
         """;
 }

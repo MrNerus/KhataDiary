@@ -1,4 +1,4 @@
-﻿using KhataDiary.Domains.Dtos;
+using KhataDiary.Domains.Dtos;
 using KhataDiary.Domains.Entities;
 using KhataDiary.Domains.Enums;
 
@@ -11,6 +11,7 @@ namespace KhataDiary.Extensions
             return new CompanyResponseDto
             {
                 Id = company.Id,
+                CompanyCode = company.CompanyCode,
                 Name = company.Name,
                 LegalName = company.LegalName,
                 Address = company.Address,

@@ -1,4 +1,4 @@
-﻿using KhataDiary.Applications.Company;
+using KhataDiary.Applications.Company;
 using KhataDiary.Domains.Dtos;
 using KhataDiary.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -23,6 +23,26 @@ public sealed class CompanyController(ICompanyService service) : ControllerBase
             return CreatedAtAction(
                 nameof(GetByCompanyCode),
                 new { companyCode = result.CompanyCode },
+                result);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+    }
+
+    [HttpPost("setup")]
+    public async Task<IActionResult> Setup(
+        [FromBody] SetupCompanyDto dto,
+        CancellationToken ct)
+    {
+        try
+        {
+            var result = await _service.SetupCompanyAsync(dto, ct);
+
+            return CreatedAtAction(
+                nameof(GetByCompanyCode),
+                new { companyCode = result.CompanyProfile.CompanyCode },
                 result);
         }
         catch (ArgumentException ex)

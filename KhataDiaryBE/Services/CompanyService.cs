@@ -1,51 +1,28 @@
-﻿using KhataDiary.Applications.Company;
+using KhataDiary.Applications.Auth;
+using KhataDiary.Applications.Company;
 using KhataDiary.Domains.Dtos;
 using KhataDiary.Domains.Entities;
 using KhataDiary.Domains.Enums;
 using KhataDiary.Extensions;
+using Microsoft.AspNetCore.Identity;
 
 namespace KhataDiary.Services
 {
     public class CompanyService(
-        ICompanyRepository repository) : ICompanyService
+        ICompanyRepository repository,
+        IUserService userService,
+        IConfiguration config) : ICompanyService
     {
+        private readonly PasswordHasher<object> _passwordHasher = new();
 
         public async Task<CompanyResponseDto> CreateAsync(
         CreateCompanyDto dto,
         CancellationToken ct = default)
         {
-            if (string.IsNullOrWhiteSpace(dto.Name))
-                throw new ArgumentException("Company name is required.");
+            var company = BuildCompanyEntity(dto);
+            var adminUser = BuildDefaultAdminUser(company, null);
 
-            if (string.IsNullOrWhiteSpace(dto.CompanyCode))
-                throw new ArgumentException("Company code is required.");
-
-            if (
-                !Enum.TryParse<RegistrationTypeEnum>(dto.RegistrationType, true, out var registrationType) 
-                || !Enum.IsDefined(registrationType)
-            )
-            {
-                throw new ArgumentException("Invalid registration type.");
-            }
-
-            var now = DateTime.UtcNow;
-
-            var company = new Company
-            {
-                Id = Guid.NewGuid().ToString(),
-                CompanyCode = dto.CompanyCode.Trim(),
-                Name = dto.Name.Trim(),
-                LegalName = Clean(dto.LegalName),
-                Address = Clean(dto.Address),
-                Phone = Clean(dto.Phone),
-                Email = Clean(dto.Email),
-                RegistrationType = registrationType,
-                PanNumber = dto.PanNumber.Trim(),
-                IsActive = true,
-                CreatedAt = now
-            };
-
-            await repository.CreateAsync(company, ct);
+            await repository.CreateAsync(company, adminUser, ct);
 
             return company.ToCompanyResponse();
         }
@@ -247,30 +224,131 @@ namespace KhataDiary.Services
             return fiscalYear.ToFiscalYearResponse();
         }
 
-        public async Task<SetupCompanyResponseDto> SetupCompanyAsync(SetupCompanyDto dto, CancellationToken ct = default)
+        public async Task<SetupCompanyResponseDto> SetupCompanyAsync(
+            SetupCompanyDto dto,
+            CancellationToken ct = default)
         {
-            // Create Company with wiith setting.
-            var company = await CreateAsync(dto.CompanyProfile, ct);
-
-            // Update Company Setting with provided setting.
-            UpdateCompanySettingDto customizedSetting = new()
+            if (!Enum.TryParse<AccountCodeMode>(
+                dto.CompanySetting.AccountCodeMode,
+                true,
+                out var accountCodeMode)
+            || !Enum.IsDefined(accountCodeMode))
             {
-                AccountCodeMode = dto.CompanySetting.AccountCodeMode,
-                CurrencyCode = dto.CompanySetting.CurrencyCode
+                throw new ArgumentException("Invalid account code mode.");
+            }
+
+            if (string.IsNullOrWhiteSpace(dto.CompanySetting.CurrencyCode) ||
+                dto.CompanySetting.CurrencyCode.Trim().Length != 3)
+            {
+                throw new ArgumentException("Currency code must contain exactly 3 characters.");
+            }
+
+            if (string.IsNullOrWhiteSpace(dto.FiscalYear.YearCode))
+                throw new ArgumentException("Year code is required.");
+
+            if (dto.FiscalYear.StartDateIndex < 1 || dto.FiscalYear.StartDateIndex >= dto.FiscalYear.EndDateIndex)
+                throw new ArgumentException("Fiscal year dates are invalid.");
+
+            var company = BuildCompanyEntity(dto.CompanyProfile);
+            var now = company.CreatedAt;
+
+            var setting = new CompanySetting
+            {
+                Id = Guid.NewGuid().ToString(),
+                CompanyCode = company.CompanyCode,
+                AccountCodeMode = accountCodeMode,
+                CurrencyCode = dto.CompanySetting.CurrencyCode.Trim().ToUpperInvariant(),
+                CreatedAt = now,
+                UpdatedAt = null
             };
-            var setting = await UpdateSettingAsync(company.CompanyCode, customizedSetting, ct);
 
-            // Create Fiscal Year for the company.
-            var fiscalYear = await CreateFiscalYearAsync(company.CompanyCode, dto.FiscalYear, ct);
+            var fiscalYear = new FiscalYear
+            {
+                Id = Guid.NewGuid().ToString(),
+                CompanyId = company.Id,
+                CompanyCode = company.CompanyCode,
+                YearCode = dto.FiscalYear.YearCode.Trim(),
+                StartDateIndex = dto.FiscalYear.StartDateIndex,
+                EndDateIndex = dto.FiscalYear.EndDateIndex,
+                IsClosed = dto.FiscalYear.IsClosed,
+                IsCurrent = dto.FiscalYear.IsCurrent,
+                CreatedAt = now
+            };
 
+            var adminUser = BuildDefaultAdminUser(company, dto.AdminUser);
 
-            // Try Creating Default Account for the company.
+            var adminUserId = await repository.SetupCompanyAsync(
+                company, setting, fiscalYear, adminUser, ct);
+
+            var adminUserResponse = await userService.GetByIdAsync(
+                company.CompanyCode, adminUserId, ct);
 
             return new SetupCompanyResponseDto
             {
-                CompanyProfile = company,
-                CompanySetting = setting,
-                FiscalYear = fiscalYear,
+                CompanyProfile = company.ToCompanyResponse(),
+                CompanySetting = setting.ToCompanySettingResponse(),
+                FiscalYear = fiscalYear.ToFiscalYearResponse(),
+                AdminUser = adminUserResponse
+            };
+        }
+
+        private static Company BuildCompanyEntity(CreateCompanyDto dto)
+        {
+            if (string.IsNullOrWhiteSpace(dto.Name))
+                throw new ArgumentException("Company name is required.");
+
+            if (string.IsNullOrWhiteSpace(dto.CompanyCode))
+                throw new ArgumentException("Company code is required.");
+
+            if (
+                !Enum.TryParse<RegistrationTypeEnum>(dto.RegistrationType, true, out var registrationType)
+                || !Enum.IsDefined(registrationType)
+            )
+            {
+                throw new ArgumentException("Invalid registration type.");
+            }
+
+            return new Company
+            {
+                Id = Guid.NewGuid().ToString(),
+                CompanyCode = dto.CompanyCode.Trim(),
+                Name = dto.Name.Trim(),
+                LegalName = Clean(dto.LegalName),
+                Address = Clean(dto.Address),
+                Phone = Clean(dto.Phone),
+                Email = Clean(dto.Email),
+                RegistrationType = registrationType,
+                PanNumber = dto.PanNumber.Trim(),
+                IsActive = true,
+                CreatedAt = DateTime.UtcNow
+            };
+        }
+
+        private User BuildDefaultAdminUser(Company company, SetupAdminUserDto? adminDto)
+        {
+            var username = string.IsNullOrWhiteSpace(adminDto?.Username)
+                ? "admin"
+                : adminDto.Username.Trim();
+
+            var email = Clean(adminDto?.Email) ?? company.Email;
+
+            var password = !string.IsNullOrWhiteSpace(adminDto?.Password)
+                ? adminDto.Password
+                : config["BootstrapAdmin:Password"];
+
+            if (string.IsNullOrWhiteSpace(password))
+                password = "Admin1@_@";
+
+            return new User
+            {
+                Username = username,
+                Email = email,
+                CompanyId = company.Id,
+                CompanyCode = company.CompanyCode,
+                PasswordHash = _passwordHasher.HashPassword(new object(), password),
+                IsActive = true,
+                MustChangePassword = true,
+                AuthzVersion = 1
             };
         }
     }

@@ -1,4 +1,4 @@
-﻿using KhataDiary.Services;
+using KhataDiary.Services;
 
 namespace KhataDiary.Middlewares;
 
@@ -8,8 +8,18 @@ public sealed class SessionMiddleware(RequestDelegate next)
         HttpContext context,
         SessionService sessionService)
     {
-        // Login and other public endpoints don't require authentication.
+        // Login doesn't require authentication.
         if (context.Request.Path.StartsWithSegments("/api/auth/login"))
+        {
+            await next(context);
+            return;
+        }
+
+        // Allow bootstrapping the very first company before any user exists.
+        if (HttpMethods.IsPost(context.Request.Method) &&
+            context.Request.Path.Equals("/api/company/setup", StringComparison.OrdinalIgnoreCase) &&
+            string.IsNullOrWhiteSpace(context.Request.Cookies["KhataDiary_session"]) &&
+            !await sessionService.HasAnyCompanyAsync(context.RequestAborted))
         {
             await next(context);
             return;

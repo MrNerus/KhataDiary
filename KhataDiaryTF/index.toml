@@ -16,7 +16,8 @@ if (cookieValue) {
   });
 }
 """
+timeout = 9999
 
 [variables]
 be_url = "http://localhost:5062"
-KhataDiary_session = "UC8Be6Ubnep-ddNkhw9FtVYB3lkReAqLoeeas4nkd54"
+KhataDiary_session = ""

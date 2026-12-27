@@ -1,4 +1,4 @@
-﻿using KhataDiary.Domains.Dtos;
+using KhataDiary.Domains.Dtos;
 using KhataDiary.Domains.Entities;
 
 namespace KhataDiary.Applications.Company
@@ -13,9 +13,17 @@ namespace KhataDiary.Applications.Company
             CompanySetting setting,
             CancellationToken ct = default);
 
-        Task CreateAsync(
+        Task<long> CreateAsync(
         Domains.Entities.Company company,
+        Domains.Entities.User adminUser,
         CancellationToken ct = default);
+
+        Task<long> SetupCompanyAsync(
+            Domains.Entities.Company company,
+            CompanySetting setting,
+            Domains.Entities.FiscalYear fiscalYear,
+            Domains.Entities.User adminUser,
+            CancellationToken ct = default);
 
         Task<List<Domains.Entities.Company>> GetAllAsync(
             CancellationToken ct = default);

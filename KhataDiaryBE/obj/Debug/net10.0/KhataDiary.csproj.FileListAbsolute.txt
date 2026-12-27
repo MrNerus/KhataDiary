@@ -80,7 +80,6 @@ C:\Users\HP\Documents\Projects\KhataDiary\KhataDiaryBE\obj\Debug\net10.0\staticw
 C:\Users\HP\Documents\Projects\KhataDiary\KhataDiaryBE\obj\Debug\net10.0\staticwebassets.development.json
 C:\Users\HP\Documents\Projects\KhataDiary\KhataDiaryBE\obj\Debug\net10.0\staticwebassets.build.endpoints.json
 C:\Users\HP\Documents\Projects\KhataDiary\KhataDiaryBE\obj\Debug\net10.0\swae.build.ex.cache
-C:\Users\HP\Documents\Projects\KhataDiary\KhataDiaryBE\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
 C:\Users\HP\Documents\Projects\KhataDiary\KhataDiaryBE\obj\Debug\net10.0\KhataDiary.csproj.Up2Date
 C:\Users\HP\Documents\Projects\KhataDiary\KhataDiaryBE\obj\Debug\net10.0\KhataDiary.dll
 C:\Users\HP\Documents\Projects\KhataDiary\KhataDiaryBE\obj\Debug\net10.0\refint\KhataDiary.dll
@@ -88,3 +87,4 @@ C:\Users\HP\Documents\Projects\KhataDiary\KhataDiaryBE\obj\Debug\net10.0\KhataDi
 C:\Users\HP\Documents\Projects\KhataDiary\KhataDiaryBE\obj\Debug\net10.0\KhataDiary.genruntimeconfig.cache
 C:\Users\HP\Documents\Projects\KhataDiary\KhataDiaryBE\obj\Debug\net10.0\ref\KhataDiary.dll
 C:\Users\HP\Documents\Projects\KhataDiary\KhataDiaryBE\obj\Debug\net10.0\KhataDiary.sourcelink.json
+C:\Users\HP\Documents\Projects\KhataDiary\KhataDiaryBE\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

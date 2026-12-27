@@ -1,4 +1,6 @@
 using Dapper;
+using KhataDiary.Applications.Auth;
+using KhataDiary.Applications.ChartOfAccounts;
 using KhataDiary.Applications.Company;
 using KhataDiary.Factories;
 using KhataDiary.Infrastructure.Persistence.Repositories;
@@ -25,9 +27,19 @@ builder.Services.AddScoped<SessionService>();
     
 builder.Services.AddScoped<ICompanyRepository, CompanyRepository>();
 builder.Services.AddScoped<ICompanyService, CompanyService>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IRoleRepository, RoleRepository>();
+builder.Services.AddScoped<IRoleService, RoleService>();
+builder.Services.AddScoped<IChartOfAccountRepository, ChartOfAccountRepository>();
+builder.Services.AddScoped<IChartOfAccountService, ChartOfAccountService>();
 
 SqlMapper.AddTypeHandler(
     new AccountCodeModeHandler());
+SqlMapper.AddTypeHandler(
+    new AccountLevelTypeHandler());
+SqlMapper.AddTypeHandler(
+    new DefaultOpeningOnHandler());
 
 
 builder.Services.AddCors(options =>

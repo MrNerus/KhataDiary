@@ -8,6 +8,7 @@ method = "post"
 url = "{{be_url}}/api/company"
 json = """
 {
+  "companyCode": "abctrader2",
   "name": "ABC Traders",
   "legalName": "ABC Traders Pvt. Ltd.",
   "address": "Kathmandu, Nepal",

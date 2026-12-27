@@ -1,17 +1,19 @@
-﻿using Dapper;
+using Dapper;
 using KhataDiary.Applications.Company;
 using KhataDiary.Domains.Entities;
 using KhataDiary.Factories;
-using Microsoft.AspNetCore.Connections;
-using Microsoft.AspNetCore.Http.HttpResults;
-using System.Globalization;
+using KhataDiary.Infrastructure.Persistence.Seeders;
+using Microsoft.Data.Sqlite;
 
 namespace KhataDiary.Infrastructure.Persistence.Repositories;
 
 public class CompanyRepository(
     IDbConnectionFactory connectionFactory) : ICompanyRepository
 {
-    public async Task CreateAsync( Company company, CancellationToken ct = default)
+    public async Task<long> CreateAsync(
+        Company company,
+        User adminUser,
+        CancellationToken ct = default)
     {
         const string companySql = """
             INSERT INTO companies (
@@ -67,7 +69,7 @@ public class CompanyRepository(
             await connectionFactory.OpenAsync(ct);
 
         await using var transaction =
-            await conn.BeginTransactionAsync(ct);
+            (SqliteTransaction)await conn.BeginTransactionAsync(ct);
 
         try
         {
@@ -90,13 +92,257 @@ public class CompanyRepository(
                     transaction,
                     cancellationToken: ct));
 
+            var adminUserId = await SeedCompanyDefaultsAsync(
+                conn, transaction, company, adminUser, ct);
+
             await transaction.CommitAsync(ct);
+            return adminUserId;
         }
         catch
         {
             await transaction.RollbackAsync(ct);
             throw;
         }
+    }
+
+    public async Task<long> SetupCompanyAsync(
+        Company company,
+        CompanySetting setting,
+        FiscalYear fiscalYear,
+        User adminUser,
+        CancellationToken ct = default)
+    {
+        const string companySql = """
+            INSERT INTO companies (
+                id,
+                company_code,
+                name,
+                legal_name,
+                address,
+                phone,
+                email,
+                registration_type,
+                pan_number,
+                is_active,
+                created_at,
+                updated_at
+            )
+            VALUES (
+                @Id,
+                @CompanyCode,
+                @Name,
+                @LegalName,
+                @Address,
+                @Phone,
+                @Email,
+                @RegistrationType,
+                @PanNumber,
+                @IsActive,
+                @CreatedAt,
+                @UpdatedAt
+            );
+            """;
+
+        const string settingsSql = """
+            INSERT INTO company_settings (
+                id,
+                company_id,
+                account_code_mode,
+                currency_code,
+                created_at,
+                updated_at
+            )
+            VALUES (
+                @Id,
+                @CompanyId,
+                @AccountCodeMode,
+                @CurrencyCode,
+                @CreatedAt,
+                @UpdatedAt
+            );
+            """;
+
+        const string fiscalYearSql = """
+            INSERT INTO fiscal_years (
+                id,
+                company_id,
+                year_code,
+                start_date_index,
+                end_date_index,
+                is_closed,
+                is_current,
+                created_at,
+                updated_at
+            )
+            VALUES (
+                @Id,
+                @CompanyId,
+                @YearCode,
+                @StartDateIndex,
+                @EndDateIndex,
+                @IsClosed,
+                @IsCurrent,
+                @CreatedAt,
+                @UpdatedAt
+            );
+            """;
+
+        await using var conn =
+            await connectionFactory.OpenAsync(ct);
+
+        await using var transaction =
+            (SqliteTransaction)await conn.BeginTransactionAsync(ct);
+
+        try
+        {
+            await conn.ExecuteAsync(
+                new CommandDefinition(
+                    companySql,
+                    company,
+                    transaction,
+                    cancellationToken: ct));
+
+            await conn.ExecuteAsync(
+                new CommandDefinition(
+                    settingsSql,
+                    new
+                    {
+                        setting.Id,
+                        CompanyId = company.Id,
+                        setting.AccountCodeMode,
+                        setting.CurrencyCode,
+                        setting.CreatedAt,
+                        setting.UpdatedAt
+                    },
+                    transaction,
+                    cancellationToken: ct));
+
+            await conn.ExecuteAsync(
+                new CommandDefinition(
+                    fiscalYearSql,
+                    fiscalYear,
+                    transaction,
+                    cancellationToken: ct));
+
+            var adminUserId = await SeedCompanyDefaultsAsync(
+                conn, transaction, company, adminUser, ct);
+
+            await transaction.CommitAsync(ct);
+            return adminUserId;
+        }
+        catch
+        {
+            await transaction.RollbackAsync(ct);
+            throw;
+        }
+    }
+
+    private static async Task<long> SeedCompanyDefaultsAsync(
+        SqliteConnection conn,
+        SqliteTransaction tx,
+        Company company,
+        User adminUser,
+        CancellationToken ct)
+    {
+        var now = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss");
+
+        // 1. Default Administrator role for the company
+        var adminRoleId = await conn.ExecuteScalarAsync<long>(
+            new CommandDefinition(
+                """
+                INSERT INTO roles (
+                    name,
+                    description,
+                    company_id,
+                    is_system,
+                    is_active,
+                    created_at,
+                    updated_at
+                )
+                VALUES (
+                    'Administrator',
+                    'System administrator role.',
+                    @CompanyId,
+                    1,
+                    1,
+                    @Now,
+                    @Now
+                );
+                SELECT last_insert_rowid();
+                """,
+                new { CompanyId = company.Id, Now = now },
+                tx,
+                cancellationToken: ct));
+
+        // 2. Assign all active master permissions to the Administrator role
+        await conn.ExecuteAsync(
+            new CommandDefinition(
+                """
+                INSERT OR IGNORE INTO role_permissions (role_id, permission_id)
+                SELECT @RoleId, p.id
+                FROM permissions p
+                WHERE p.is_active = 1
+                  AND p.deleted_at IS NULL;
+                """,
+                new { RoleId = adminRoleId },
+                tx,
+                cancellationToken: ct));
+
+        // 3. Default Admin user scoped to the company
+        var adminUserId = await conn.ExecuteScalarAsync<long>(
+            new CommandDefinition(
+                """
+                INSERT INTO users (
+                    username,
+                    email,
+                    company_id,
+                    password_hash,
+                    is_active,
+                    must_change_password,
+                    authz_version,
+                    created_at,
+                    updated_at
+                )
+                VALUES (
+                    @Username,
+                    @Email,
+                    @CompanyId,
+                    @PasswordHash,
+                    1,
+                    1,
+                    1,
+                    @Now,
+                    @Now
+                );
+                SELECT last_insert_rowid();
+                """,
+                new
+                {
+                    adminUser.Username,
+                    adminUser.Email,
+                    CompanyId = company.Id,
+                    adminUser.PasswordHash,
+                    Now = now
+                },
+                tx,
+                cancellationToken: ct));
+
+        // 4. Assign Administrator role to the default Admin user
+        await conn.ExecuteAsync(
+            new CommandDefinition(
+                """
+                INSERT OR IGNORE INTO user_roles (user_id, role_id, assigned_at)
+                VALUES (@UserId, @RoleId, @Now);
+                """,
+                new { UserId = adminUserId, RoleId = adminRoleId, Now = now },
+                tx,
+                cancellationToken: ct));
+
+        // 5. Seed default Chart of Accounts hierarchy
+        await ChartOfAccountSeeder.SeedDefaultsAsync(
+            conn, tx, company.Id, now, ct);
+
+        return adminUserId;
     }
 
     public async Task<List<Company>> GetAllAsync(

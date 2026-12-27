@@ -5,15 +5,17 @@
 name = "Update Company"
 seq = 1797786757034000
 method = "put"
-url = "{{be_url}}/api/company/eb585a5b-09f5-4640-b3b4-62c775cb6252"
+url = "{{be_url}}/api/company/0ba2c53b-0dd4-4bf3-b8a7-18459b503150"
 json = """
 {
   "name": "ABC Traders",
+  "companyCode": "abctrader",
   "legalName": "ABC Traders Pvt. Ltd.",
   "address": "Kathmandu, Nepal",
   "phone": "9800000000",
   "email": "info@abctraders.com",
   "panNumber": "123456789",
-  "registrationType": "VAT"
+  "registrationType": "VAT",
+  "isActive": true
 }
 """

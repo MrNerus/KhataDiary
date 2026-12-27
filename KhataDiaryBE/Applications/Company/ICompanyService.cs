@@ -1,4 +1,4 @@
-﻿using KhataDiary.Domains.Dtos;
+using KhataDiary.Domains.Dtos;
 
 namespace KhataDiary.Applications.Company
 {
@@ -47,6 +47,10 @@ namespace KhataDiary.Applications.Company
             string companyCode,
             string id,
             UpdateFiscalYearDto dto,
+            CancellationToken ct = default);
+
+        Task<SetupCompanyResponseDto> SetupCompanyAsync(
+            SetupCompanyDto dto,
             CancellationToken ct = default);
     }
 }

@@ -1,4 +1,4 @@
-﻿using KhataDiary.Domains.Enums;
+using KhataDiary.Domains.Enums;
 
 namespace KhataDiary.Domains.Dtos;
 
@@ -106,11 +106,19 @@ public sealed class UpdateFiscalYearDto
     public bool IsCurrent { get; set; }
 }
 
+public sealed class SetupAdminUserDto
+{
+    public string Username { get; set; } = "admin";
+    public string? Email { get; set; }
+    public string? Password { get; set; }
+}
+
 public sealed class SetupCompanyDto
 {
     public required CreateCompanyDto CompanyProfile { get; set; }
     public required CreateFiscalYearDto FiscalYear { get; set; }
     public required UpdateCompanySettingDto CompanySetting { get; set; }
+    public SetupAdminUserDto? AdminUser { get; set; }
 }
 
 public sealed class SetupCompanyResponseDto
@@ -118,4 +126,5 @@ public sealed class SetupCompanyResponseDto
     public required CompanyResponseDto CompanyProfile { get; set; }
     public required FiscalYearResponseDto FiscalYear { get; set; }
     public required CompanySettingResponseDto CompanySetting { get; set; }
+    public required UserResponseDto AdminUser { get; set; }
 }

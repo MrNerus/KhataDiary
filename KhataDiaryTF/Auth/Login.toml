@@ -9,7 +9,8 @@ url = "{{be_url}}/api/auth/login"
 json = """
 {
   "username": "admin",
-  "password": "Admin1@_@"
+  "password": "Admin1@_@",
+  "companyCode": "abctrader"
 }
 """
 post_response = """

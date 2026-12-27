@@ -1,4 +1,4 @@
-﻿using KhataDiary.Domains.Dtos;
+using KhataDiary.Domains.Dtos;
 using KhataDiary.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -15,16 +15,18 @@ public sealed class AuthController(
     public async Task<IActionResult> Login(
         [FromBody] LoginRequest request)
     {
-        if (string.IsNullOrWhiteSpace(request.Username) ||
+        if (string.IsNullOrWhiteSpace(request.CompanyCode) ||
+            string.IsNullOrWhiteSpace(request.Username) ||
             string.IsNullOrWhiteSpace(request.Password))
         {
             return BadRequest(new
             {
-                message = "Username and password are required."
+                message = "Company code, username, and password are required."
             });
         }
 
         var result = await sessionService.LoginAsync(
+            request.CompanyCode,
             request.Username,
             request.Password);
 
@@ -32,7 +34,7 @@ public sealed class AuthController(
         {
             return Unauthorized(new
             {
-                message = "Invalid username or password."
+                message = "Invalid company code, username, or password."
             });
         }
 
