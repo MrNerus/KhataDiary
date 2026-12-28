@@ -3,20 +3,8 @@
   "WorkspaceRootPath": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\extensions\\permissionextension.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:extensions\\permissionextension.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\middlewares\\accountcodemodehandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:middlewares\\accountcodemodehandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\factories\\sqliteinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:factories\\sqliteinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\domains\\dtos\\companydtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -27,32 +15,64 @@
       "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:services\\companyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\applications\\company\\icompanyrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:applications\\company\\icompanyrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\middlewares\\sessionmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:middlewares\\sessionmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\domains\\entities\\authmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:domains\\entities\\authmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\infrastructure\\persistence\\repositories\\companyrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:infrastructure\\persistence\\repositories\\companyrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\domains\\dtos\\authdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:domains\\dtos\\authdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\extensions\\companyextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:extensions\\companyextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\applications\\company\\icompanyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:applications\\company\\icompanyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\controllers\\companycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:controllers\\companycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\services\\sessionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:services\\sessionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\applications\\company\\icompanyrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:applications\\company\\icompanyrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\domains\\entities\\companymodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:domains\\entities\\companymodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\factories\\sqliteinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:factories\\sqliteinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\controllers\\companycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:controllers\\companycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\domains\\enums\\registrationtypeenum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:domains\\enums\\registrationtypeenum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\extensions\\permissionextension.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:extensions\\permissionextension.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\middlewares\\accountcodemodehandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:middlewares\\accountcodemodehandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\services\\sessionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|solutionrelative:services\\sessionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F3CFA2AE-A8BF-E33E-4290-9C14B5F48650}|KhataDiary.csproj|c:\\users\\hp\\documents\\projects\\khatadiary\\khatadiarybe\\domains\\dtos\\pagedresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -75,68 +95,55 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "PermissionExtension.cs",
-              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Extensions\\PermissionExtension.cs",
-              "RelativeDocumentMoniker": "Extensions\\PermissionExtension.cs",
-              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Extensions\\PermissionExtension.cs",
-              "RelativeToolTip": "Extensions\\PermissionExtension.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Title": "SqliteInitializer.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Factories\\SqliteInitializer.cs",
+              "RelativeDocumentMoniker": "Factories\\SqliteInitializer.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Factories\\SqliteInitializer.cs",
+              "RelativeToolTip": "Factories\\SqliteInitializer.cs",
+              "ViewState": "AgIAAFcBAAAAAAAAAAAAwGMBAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-20T17:12:04.83Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "AuthController.cs",
-              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Controllers\\AuthController.cs",
-              "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
-              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Controllers\\AuthController.cs",
-              "RelativeToolTip": "Controllers\\AuthController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-20T17:11:55.685Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "AccountCodeModeHandler.cs",
-              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Middlewares\\AccountCodeModeHandler.cs",
-              "RelativeDocumentMoniker": "Middlewares\\AccountCodeModeHandler.cs",
-              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Middlewares\\AccountCodeModeHandler.cs",
-              "RelativeToolTip": "Middlewares\\AccountCodeModeHandler.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-20T17:10:16.704Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "SessionService.cs",
-              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Services\\SessionService.cs",
-              "RelativeDocumentMoniker": "Services\\SessionService.cs",
-              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Services\\SessionService.cs",
-              "RelativeToolTip": "Services\\SessionService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-20T16:57:24.879Z",
+              "WhenOpened": "2026-12-20T16:22:42.226Z",
+              "IsPinned": true,
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
+              "Title": "SessionMiddleware.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Middlewares\\SessionMiddleware.cs",
+              "RelativeDocumentMoniker": "Middlewares\\SessionMiddleware.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Middlewares\\SessionMiddleware.cs",
+              "RelativeToolTip": "Middlewares\\SessionMiddleware.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-27T15:37:42.731Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CompanyExtensions.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Extensions\\CompanyExtensions.cs",
+              "RelativeDocumentMoniker": "Extensions\\CompanyExtensions.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Extensions\\CompanyExtensions.cs",
+              "RelativeToolTip": "Extensions\\CompanyExtensions.cs",
+              "ViewState": "AgIAACgAAAAAAAAAAAAowEgAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-26T14:47:25.339Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "CompanyDtos.cs",
               "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Domains\\Dtos\\CompanyDtos.cs",
               "RelativeDocumentMoniker": "Domains\\Dtos\\CompanyDtos.cs",
               "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Domains\\Dtos\\CompanyDtos.cs",
               "RelativeToolTip": "Domains\\Dtos\\CompanyDtos.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAnwBEAAAASAAAAAAAAAA==",
+              "ViewState": "AgIAABgAAAAAAAAAAAAewB4AAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-20T16:40:56.932Z",
               "EditorCaption": "",
@@ -144,13 +151,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 3,
               "Title": "ICompanyRepository.cs",
               "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Applications\\Company\\ICompanyRepository.cs",
               "RelativeDocumentMoniker": "Applications\\Company\\ICompanyRepository.cs",
               "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Applications\\Company\\ICompanyRepository.cs",
               "RelativeToolTip": "Applications\\Company\\ICompanyRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA4AAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADwAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-20T16:35:14.685Z",
               "EditorCaption": "",
@@ -164,7 +171,7 @@
               "RelativeDocumentMoniker": "Infrastructure\\Persistence\\Repositories\\CompanyRepository.cs",
               "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Infrastructure\\Persistence\\Repositories\\CompanyRepository.cs",
               "RelativeToolTip": "Infrastructure\\Persistence\\Repositories\\CompanyRepository.cs",
-              "ViewState": "AgIAAJ4AAAAAAAAAAADwv7IAAAASAAAAAAAAAA==",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAqwCIAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-20T16:25:52.457Z",
               "EditorCaption": "",
@@ -172,13 +179,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 9,
               "Title": "ICompanyService.cs",
               "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Applications\\Company\\ICompanyService.cs",
               "RelativeDocumentMoniker": "Applications\\Company\\ICompanyService.cs",
               "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Applications\\Company\\ICompanyService.cs",
               "RelativeToolTip": "Applications\\Company\\ICompanyService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAqwA0AAAAhAAAAAAAAAA==",
+              "ViewState": "AgIAABQAAAAAAAAAAAAawCMAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-20T16:03:54.628Z",
               "EditorCaption": "",
@@ -186,13 +193,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 2,
               "Title": "CompanyService.cs",
               "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Services\\CompanyService.cs",
               "RelativeDocumentMoniker": "Services\\CompanyService.cs",
               "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Services\\CompanyService.cs",
               "RelativeToolTip": "Services\\CompanyService.cs",
-              "ViewState": "AgIAAJ8AAAAAAAAAAAAuwLIAAABEAAAAAAAAAA==",
+              "ViewState": "AgIAABsAAAAAAAAAAAAowDMAAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-20T16:27:33.112Z",
               "EditorCaption": "",
@@ -200,15 +207,29 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAAAACAAAAAjAAAAAAAAAA==",
+              "DocumentIndex": 5,
+              "Title": "AuthModels.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Domains\\Entities\\AuthModels.cs",
+              "RelativeDocumentMoniker": "Domains\\Entities\\AuthModels.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Domains\\Entities\\AuthModels.cs",
+              "RelativeToolTip": "Domains\\Entities\\AuthModels.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAIAAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-20T16:37:42.442Z",
+              "WhenOpened": "2026-12-27T14:09:07.072Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AuthDtos.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Domains\\Dtos\\AuthDtos.cs",
+              "RelativeDocumentMoniker": "Domains\\Dtos\\AuthDtos.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Domains\\Dtos\\AuthDtos.cs",
+              "RelativeToolTip": "Domains\\Dtos\\AuthDtos.cs",
+              "ViewState": "AgIAACkAAAAAAAAAAAA3wIIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-27T14:11:13.368Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
@@ -220,7 +241,7 @@
               "RelativeDocumentMoniker": "Domains\\Entities\\CompanyModels.cs",
               "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Domains\\Entities\\CompanyModels.cs",
               "RelativeToolTip": "Domains\\Entities\\CompanyModels.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAABAAAAAAAAAAAAAlwBgAAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-20T16:40:16.635Z",
               "EditorCaption": "",
@@ -228,35 +249,99 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "CompanyController.cs",
-              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Controllers\\CompanyController.cs",
-              "RelativeDocumentMoniker": "Controllers\\CompanyController.cs",
-              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Controllers\\CompanyController.cs",
-              "RelativeToolTip": "Controllers\\CompanyController.cs",
-              "ViewState": "AgIAABUAAAAAAAAAAAAYwDAAAAA0AAAAAAAAAA==",
+              "DocumentIndex": 10,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-20T16:29:52.981Z",
+              "WhenOpened": "2026-12-20T17:11:55.685Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 12,
-              "Title": "SqliteInitializer.cs",
-              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Factories\\SqliteInitializer.cs",
-              "RelativeDocumentMoniker": "Factories\\SqliteInitializer.cs",
-              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Factories\\SqliteInitializer.cs",
-              "RelativeToolTip": "Factories\\SqliteInitializer.cs",
-              "ViewState": "AgIAAHoBAAAAAAAAAAAAAI8BAAAKAAAAAAAAAA==",
+              "Title": "CompanyController.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Controllers\\CompanyController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CompanyController.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Controllers\\CompanyController.cs",
+              "RelativeToolTip": "Controllers\\CompanyController.cs",
+              "ViewState": "AgIAAI8AAAAAAAAAAAAYwKQAAAA9AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-20T16:22:42.226Z",
-              "EditorCaption": "",
+              "WhenOpened": "2026-12-20T16:29:52.981Z",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 13,
+              "Title": "RegistrationTypeEnum.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Domains\\Enums\\RegistrationTypeEnum.cs",
+              "RelativeDocumentMoniker": "Domains\\Enums\\RegistrationTypeEnum.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Domains\\Enums\\RegistrationTypeEnum.cs",
+              "RelativeToolTip": "Domains\\Enums\\RegistrationTypeEnum.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-26T07:15:56.458Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "SessionService.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Services\\SessionService.cs",
+              "RelativeDocumentMoniker": "Services\\SessionService.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Services\\SessionService.cs",
+              "RelativeToolTip": "Services\\SessionService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T16:57:24.879Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "AccountCodeModeHandler.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Middlewares\\AccountCodeModeHandler.cs",
+              "RelativeDocumentMoniker": "Middlewares\\AccountCodeModeHandler.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Middlewares\\AccountCodeModeHandler.cs",
+              "RelativeToolTip": "Middlewares\\AccountCodeModeHandler.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T17:10:16.704Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "PermissionExtension.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Extensions\\PermissionExtension.cs",
+              "RelativeDocumentMoniker": "Extensions\\PermissionExtension.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Extensions\\PermissionExtension.cs",
+              "RelativeToolTip": "Extensions\\PermissionExtension.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T17:12:04.83Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAACAAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T16:37:42.442Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
               "Title": "PagedResult.cs",
               "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Domains\\Dtos\\PagedResult.cs",
               "RelativeDocumentMoniker": "Domains\\Dtos\\PagedResult.cs",
@@ -265,12 +350,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-20T16:21:07.493Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 19,
               "Title": "DbHelper.cs",
               "DocumentMoniker": "C:\\Users\\HP\\Documents\\Projects\\KhataDiary\\KhataDiaryBE\\Helpers\\DbHelper.cs",
               "RelativeDocumentMoniker": "Helpers\\DbHelper.cs",
@@ -279,7 +363,6 @@
               "ViewState": "AgIAAAIAAAAAAAAAAAArwBcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-20T16:20:30.656Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             }
           ]
